@@ -1,0 +1,83 @@
+{
+ "args": {
+  "out": "/workspace/ts_wgauss_20261210/runs/noln.L7.WA.lnq.n65498.b3000.g10000.s0/cecond_cedense_vg2.json",
+  "q": [
+   "twin_dense=/workspace/ts_wgauss_20261210/kl/lnq_WA_n65498_b3000_g10000/regdense/gauss_gvi.pt",
+   "ce_dense_vg=/workspace/ts_wgauss_20261210/kl/ce_WA_n65498_b3000_g10000/cedense_vg2/gauss_gvi.pt"
+  ],
+  "ce": "/workspace/ts_wgauss_20261210/kl/ce_WA_n65498_b3000_g10000",
+  "n": 65498,
+  "beta": 3000.0,
+  "gamma": 10000.0,
+  "K": 32,
+  "fwd": 48,
+  "nb": 8,
+  "chunk": 512,
+  "seed": 71,
+  "vg": 8,
+  "nxi": 16,
+  "vgtol": 0.05,
+  "vgeta": 0.5
+ },
+ "q": {
+  "prior": {
+   "G": 7056.775108955641,
+   "G_se": 1.9112373109868717,
+   "half_var_readout_conditional": 1.6401605948099407,
+   "half_var_W": 58.24022886818202,
+   "half_var_total": 59.880389462991964,
+   "ce_mean_under_q": 2.271819560199013,
+   "newton_steps": 2.875,
+   "F_bar": {
+    "F": 7000.858339142505,
+    "se": 4.616904379180136
+   },
+   "KL_q_p_bar": 55.91676981313594,
+   "KL_p_q_bar": 59.33487010471708,
+   "KL_p_q_se": 2.015930893750131,
+   "complexity_bar": 265.1251740394737
+  },
+  "twin_dense": {
+   "G": 6997.661707214167,
+   "G_se": 0.5504669812291962,
+   "half_var_readout_conditional": 1.5674827688577988,
+   "half_var_W": 4.652287012670126,
+   "half_var_total": 6.2197697815279245,
+   "ce_mean_under_q": 2.246081911108373,
+   "newton_steps": 2.375,
+   "F_bar": {
+    "F": 6991.012857416887,
+    "se": 0.3887242000988272
+   },
+   "KL_q_p_bar": 6.648849797280491,
+   "KL_p_q_bar": 6.165163610197851,
+   "KL_p_q_se": 0.432506787601548,
+   "complexity_bar": 255.27969231385487
+  },
+  "ce_dense_vg": {
+   "G": 6994.483717061108,
+   "G_se": 0.40943841058904384,
+   "half_var_readout_conditional": 1.5506615004564046,
+   "half_var_W": 2.48840430549387,
+   "half_var_total": 4.039065805950274,
+   "ce_mean_under_q": 2.245515837181241,
+   "newton_steps": 2.28125,
+   "F_bar": {
+    "F": 6990.913027809942,
+    "se": 0.29333575337097
+   },
+   "KL_q_p_bar": 3.5706892511661863,
+   "KL_p_q_bar": 3.664964877651073,
+   "KL_p_q_se": 0.3860909781843151,
+   "complexity_bar": 255.17986270691017
+  }
+ },
+ "ce_posterior": {
+  "samples": 48,
+  "chains": 8,
+  "ce_mean": 2.245244388367677,
+  "beta_loss": 6735.733165103032,
+  "readout_xi2_over_Nb": 0.9986302299961315,
+  "readout_xi2_sd": 0.012051555731902423
+ }
+}

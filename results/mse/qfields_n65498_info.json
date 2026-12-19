@@ -1,0 +1,27 @@
+{
+ "n": 65498,
+ "d": 64,
+ "mse_scale_c": 2.809865059541407,
+ "klq_trace_mean": 177.02149875110865,
+ "klq_trace_quantiles": [
+  0.5734545799796655,
+  33.063947628368474,
+  188.55405186933223,
+  297.0903076200582,
+  365.5382599783351
+ ],
+ "klq_trace_max": 534.1951199770792,
+ "mean_curvature_eigs_output": {
+  "min": -1.4196132592916944e-15,
+  "second": 0.1667448413597142,
+  "median": 2.1744813759304322,
+  "max": 16.927873194368257
+ },
+ "lw_abs_min": 16.3326122438961,
+ "lw_abs_max": 24.653205071759643,
+ "mse_output_hessian_trace": 177.02149875110882,
+ "mse_output_hessian_offdiag_max": 0.04390414155533469,
+ "base_trained_ce": 2.015603511711998,
+ "trained_gradient_rms_per_context": 0.6319661640142668,
+ "trained_mean_gradient_norm": 0.00265679978633157
+}

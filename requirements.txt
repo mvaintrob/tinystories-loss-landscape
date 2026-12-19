@@ -1,0 +1,7 @@
+# versions the runs used (Python 3.12, CUDA 12.8)
+torch==2.11.0
+numpy==2.5.5
+matplotlib==3.11.2
+transformers==5.27.1
+huggingface_hub==2.8.0
+scipy  # only pool_slices_plot.py

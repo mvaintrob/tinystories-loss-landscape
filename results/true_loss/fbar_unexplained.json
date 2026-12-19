@@ -1,0 +1,42 @@
+[
+ {
+  "id": "noln.L7.WA.ce-sc.n65498.b3000.g1e4",
+  "Fbar": 944.6999999999998,
+  "full_kl_qp": 2.98,
+  "nngp_kl_qp": 65.3,
+  "share_unexplained_full": 0.0031544405631417386,
+  "share_unexplained_nngp": 0.06912247274266964
+ },
+ {
+  "id": "noln.L7.WA.ce-sc.n65498.b10000.g1e4",
+  "Fbar": 2085.5,
+  "full_kl_qp": 11.2,
+  "nngp_kl_qp": 294.9,
+  "share_unexplained_full": 0.005370414768640613,
+  "share_unexplained_nngp": 0.14140493886358185
+ },
+ {
+  "id": "noln.L7.WA.ce-sc.n65498.b30000.g1e4",
+  "Fbar": 3389.699999999997,
+  "full_kl_qp": 29.6,
+  "nngp_kl_qp": 1156.2,
+  "share_unexplained_full": 0.008732336194943513,
+  "share_unexplained_nngp": 0.3410921320470841
+ },
+ {
+  "id": "noln.L7.WA.ce-sc.n16384.b3000.g1e4",
+  "Fbar": 818.1300000000001,
+  "full_kl_qp": 3.4,
+  "nngp_kl_qp": null,
+  "share_unexplained_full": 0.0041558187574101905,
+  "share_unexplained_nngp": null
+ },
+ {
+  "id": "noln.L7.WA.ce-sc.n1024.b300.g1e3",
+  "Fbar": 862.0600000000001,
+  "full_kl_qp": 53,
+  "nngp_kl_qp": 183.6,
+  "share_unexplained_full": 0.06148063939864974,
+  "share_unexplained_nngp": 0.2129782149734357
+ }
+]

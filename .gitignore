@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+.DS_Store
+# recomputed, large
+data/prepared_*.pt
+kl/
+slices/
+sg/
+runs/
+launch/
+joint.log
