@@ -109,7 +109,7 @@ Four different Gaussians appear in the post and here:
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0.010 | 30,000 | 747 ± 1 | 596 ± 1 | 279 | 317 | 16.7 ± 1.5 | 9 | 2,447 |
 | 0.032 | 3,000 | 4,760 ± 6 | 2,372 ± 2 | 988 | 1,383 | 74.9 ± 2.9 | 37 | 3,027 |
-| 0.032 | 30,000 | 20,601 ± 33 | 10,038 ± 25 | 2,785 | 7,253 | 345 ± 7 | 168 | 11,669 |
+| 0.032 | 30,000 | 20,601 ± 33 | 10,038 ± 26 | 2,785 | 7,253 | 345 ± 7 | 168 | 11,669 |
 
 *MSE model, 65,498 contexts, totals over all 33,024 weights. Both Gaussian columns are measured with 1,024 draws of the Gaussian and all kept samples of the chains (1,920 from 16 chains; 960 from 8 chains in the middle row); ± is the standard error. The split of J into its two directions uses the free energy estimated with the Ansatz. The Ansatz columns are the second run's, from 16 + 16 points.*
 
