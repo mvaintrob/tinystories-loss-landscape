@@ -252,7 +252,7 @@ This work was produced with significant help from AI (Claude and chatgpt). The w
 
 [^4]: In high dimensions "independence" can be misleading, but I think it is reasonable to take this as evidence that the loss landscape seems to be somewhat decouplable into smaller components.
 
-[^5]: In neighborhoods several times wider than the main one, a few directions involving a handful of neurons show crescent-shaped and two-lobed slices; see "Precise statements" in the companion appendix.
+[^5]: In the wide neighborhood (3.2 times the main size, also scored in the table below), a search along the lowest-curvature directions at typical models finds crescent-shaped, ring-shaped and two-lobed slices in a few directions involving one or two neurons each; the header picture is one of them. That search was not run in the main neighborhood, where the slices I did examine (256 single-neuron rescaling planes and the planes drawn in this post) are close to Gaussian. See "Soft-direction planes" in the [companion appendix](https://github.com/mvaintrob/tinystories-loss-landscape/blob/main/post/appendix.md).
 
 [^6]: In practice, the difference between hard and soft cutoff doesn't matter that much for quantities we most care about, and it is typically possible to efficiently convert samplers for one to samplers for the other.
 
