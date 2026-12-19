@@ -93,7 +93,7 @@ def kept(src):
 
 def score(Fu, mu, R, Xp, nch, K, seed):
     """R lower, Lam = R R'. V = U - |R'(x - mu)|^2/2 + sum log diag R. Xp (S, N) posterior samples in block order, nch chains of equal length."""
-    hl = float(R.diagonal().log().sum()); torch.manual_seed(seed); z = torch.randn(K // 2, Fu.N, device=DEV); z = torch.cat([z, -z])
+    hl = float(R.diagonal().log().sum()); gen = torch.Generator(device=DEV).manual_seed(seed); z = torch.randn(K // 2, Fu.N, device=DEV, generator=gen); z = torch.cat([z, -z])      # own generator: the fit's random stream is not reset by scoring (it was, in the first run of 19 Dec)
     X = mu + torch.linalg.solve_triangular(R.T, z.T, upper=True).T; vq = Fu.U(X) - .5 * z.square().sum(1) + hl; del X
     zp = (Xp.to(DEV) - mu) @ R; vp = Fu.U(Xp.to(DEV)) - .5 * zp.square().sum(1) + hl; cm = vp.view(nch, -1).mean(1); pair = .5 * (vq[:K // 2] + vq[K // 2:])
     r = dict(EqV=float(vq.mean()), EqV_se=float(pair.std() / len(pair) ** .5), EpV=float(vp.mean()), EpV_se=float(cm.std() / nch ** .5), half_var_q=.5 * float(vq.var()), half_var_p=.5 * float(vp.var()),
@@ -121,7 +121,7 @@ def main(a):
 
     with torch.no_grad():
         if a.resume:
-            ck = torch.load(a.resume, map_location=DEV); mu, Lam = ck['mu'].to(DEV), None; R = ck['R'].to(DEV); Lam = R @ R.T; del R, ck
+            ck = torch.load(a.resume, map_location=DEV); mu = ck['mu'].to(DEV); R = ck['R'].to(DEV); Lam = R @ R.T; report('resumed', mu, R, a.seed + 7); del R, ck
         else:                                                         # the `lin` Gaussian as a joint Gaussian
             g = torch.load(a.init, map_location=DEV, weights_only=False); muW = g['mu'].double().reshape(-1); Ls = g['Ls'].double(); LamW = torch.cholesky_inverse(torch.linalg.cholesky(Ls @ Ls.T)); del Ls, g
             c = Dn.cond(muW.view(m, D0)); mb = c['mb'].view(m, d).clone(); Lp = c['L']; phi, p1, p2 = Dn.derivs(muW.view(m, D0)); at = pr.a + pr.sigma * mb; r_, s_ = Dn.rs(phi, at)
