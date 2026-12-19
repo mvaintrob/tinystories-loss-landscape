@@ -2,7 +2,7 @@
 
 This repository holds what the post uses: the text, its pictures, the code that produced each table and picture, the small result files they were made from, and the two files from which everything else can be recomputed (the model and the list of contexts).
 
-- `post/post.md` is the post; `post/figs/` holds exactly the pictures it uses.
+- `post/post.md` is the post and `post/appendix.md` its appendix (precise statements, the single-Gaussian comparison, how the fits were done, dependence on the sample of contexts); `post/figs/` holds exactly the pictures the two use.
 - `code/` holds the Python modules and the shell launchers, which record the settings of each run. `code_mf/` holds the model wrapper and sampler (`mf.py`) and the annealing code (`temper.py`).
 - `data/` holds the LayerNorm-free model and the token list of the 65,498 contexts.
 - `results/true_loss/` and `results/mse/` hold the result files behind the tables and pictures.
