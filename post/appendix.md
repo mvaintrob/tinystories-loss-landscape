@@ -111,7 +111,7 @@ Four different Gaussians appear in the post and here:
 | 0.032 | 3,000 | 4,760 ± 6 | 2,428 ± 2 | 1,016 | 1,412 | 74.9 ± 2.9 | 37 | 3,027 |
 | 0.032 | 30,000 | 20,601 ± 33 | 10,051 ± 25 | 2,799 | 7,252 | 345 ± 7 | 168 | 11,669 |
 
-*MSE model, 65,498 contexts, totals over all 33,024 weights. Both Gaussian columns are measured with 1,024 draws of the Gaussian and all kept samples of the chains (1,920 from 16 chains; 960 from 8 chains in the middle row); ± is the standard error. The split of $J$ into its two directions uses the free energy estimated with the Ansatz. The Ansatz columns are the second run's, from 16 + 16 points.*
+*MSE model, 65,498 contexts, totals over all 33,024 weights. Both Gaussian columns are measured with 1,024 draws of the Gaussian and all kept samples of the chains (1,920 from 16 chains; 960 from 8 chains in the middle row); ± is the standard error. The split of J into its two directions uses the free energy estimated with the Ansatz. The Ansatz columns are the second run's, from 16 + 16 points.*
 
 - **Main neighborhood.** Optimizing removes a fifth of the single Gaussian's score. The optimized Gaussian is 36 times further from the landscape than the Ansatz, and its $D_{KL}(q,p)$ of 279 nats is 11% of $D_{KL}(p,\pi)$.
 - **Wide neighborhood.** Optimizing helps much more here: the score falls by about half, and $D_{KL}(q,p)$ by 66% and 76% (from 2,999 and 11,889). The optimized Gaussian is still 32 and 29 times further from the landscape than the Ansatz, and its $D_{KL}(q,p)$ is 34% and 24% of $D_{KL}(p,\pi)$. Most of what remains is in the other direction, $D_{KL}(p,q)$, which the fit does not optimize.
@@ -183,7 +183,7 @@ Take a typical low-loss model of the MSE landscape, find the directions in which
 | 0.032, 3,000 | 6,785 (not converged) / 6,760 | 96 ± 3 / 71 ± 2 |
 | 0.032, 30,000 | 21,850 / 21,475 | 957 ± 13 / 335 ± 5 |
 
-*Fit objective: $D_{KL}(q,p)$ on the $W$ marginal up to a constant; lower is better. Both fits scored on the same posterior samples; ± is one standard error.*
+*Fit objective: D_KL(q,p) on the W marginal up to a constant; lower is better. Both fits scored on the same posterior samples; ± is one standard error.*
 
 With the exact formula no direction has curvature below 0.96 of the prior's before the safeguard, so the safeguard changes almost nothing. The first row of the post's score table, (0.010, 3,000), still uses the approximate formula in both runs; the other three rows use the exact one. No exact formula is implemented for the true loss.
 
@@ -195,7 +195,7 @@ With the exact formula no direction has curvature below 0.96 of the prior's befo
 | 0.032, 3,000 | 71.1 ± 2.3 | 74.9 ± 2.9 | 74.9 ± 3.0 | 74.7 ± 2.7 | 6,760 / 6,760 |
 | 0.032, 30,000 | 335.3 ± 4.9 | 344.8 ± 6.8 | 341.6 ± 6.7 | 343.2 ± 5.5 | 21,475 / 21,475 |
 
-*Ansatz score $J$, totals over all 33,024 weights, ± one standard error from 16 + 16 points. Agreement between chains (largest split R-hat over 513 per-neuron norms) is 1.01 to 1.02 in the first two rows and 1.11 in the third, the same in both sets of chains.*
+*Ansatz score J, totals over all 33,024 weights, ± one standard error from 16 + 16 points. Agreement between chains (largest split R-hat over 513 per-neuron norms) is 1.01 to 1.02 in the first two rows and 1.11 in the third, the same in both sets of chains.*
 
 ## How much the result depends on the sample of contexts (MSE model)
 
@@ -209,7 +209,7 @@ The MSE scores in the post use one fixed set of 65,498 contexts. Two things were
 | (0.032, 3,000) | 6,723 | 9.5 | 0.07% | 6.3 | 25 to 32 | 36.7 |
 | (0.032, 30,000) | 21,298 | 58.1 | 0.14% | 17.0 | 64 to 84 | 168.1 |
 
-*Totals over all 33,024 weights. $V = (\beta^2/n)\cdot$(average over contexts of the posterior variance of that context's loss). To first order, $V$ is $\beta$ times the gap between the loss on fresh contexts and on the sample, and the reduced free energy at this sample size sits $V/2$ below its infinite-data value. "Spread" is one standard deviation of $\bar F$ over the choice of sample; neighbouring contexts come from the same stories, so the block version is the one to use (65,498 contexts are worth about 4,000 independent ones).*
+*Totals over all 33,024 weights. V = (β²/n) × (average over contexts of the posterior variance of that context's loss). To first order, V is β times the gap between the loss on fresh contexts and on the sample, and the reduced free energy at this sample size sits V/2 below its infinite-data value. "Spread" is one standard deviation of the reduced free energy over the choice of sample; neighbouring contexts come from the same stories, so the block version is the one to use (65,498 contexts are worth about 4,000 independent ones).*
 
 **Repeating the pipeline on other samples.**
 
@@ -225,7 +225,7 @@ The MSE scores in the post use one fixed set of 65,498 contexts. Two things were
 | (0.032, 30,000) | 16,384 | 20,956 | 346 | 3.0% | 12,948 | 20,853 | 225 | 281 | −342 | −335 |
 | | 65,498 | 21,298 | 345 | 3.0% | 13,193 | 20,615 | 58.1 | | | |
 
-*Totals over all 33,024 weights; same $\beta$ and same loss function at every sample size. $J$ is the sum of the two KL divergences between the approximation and the posterior of that sample; statistical error 1.4 to 1.6 nats in the first experiment, 3 in the second, 7 in the third. "Held-out gap" is $\beta\times$(loss on the contexts outside the sample minus loss on those inside), after subtracting the same difference for the 65,498 posterior, which removes the difference in difficulty between the two sets of contexts; to first order it equals $V$. The last column is second-order perturbation theory from the single 65,498 posterior: (mean $-$ half the variance) of $\beta\times$(loss on the subset $-$ loss on all contexts).*
+*Totals over all 33,024 weights; same β and same loss function at every sample size. J is the sum of the two KL divergences between the approximation and the posterior of that sample; statistical error 1.4 to 1.6 nats in the first experiment, 3 in the second, 7 in the third. "Held-out gap" is β × (loss on the contexts outside the sample minus loss on those inside), after subtracting the same difference for the 65,498 posterior, which removes the difference in difficulty between the two sets of contexts; to first order it equals V. The last column is second-order perturbation theory from the single 65,498 posterior: (mean − half the variance) of β × (loss on the subset − loss on all contexts).*
 
 **A Gaussian on $W$ from one sample, scored on another** (the readout is re-solved on the target's contexts):
 
