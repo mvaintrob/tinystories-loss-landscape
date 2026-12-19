@@ -22,7 +22,7 @@ I am excited by this result: it is the first time I feel like we can actually *s
 
 The main takeaway I am excited about here is: **it is possible to describe the local loss landscape of a layer of an empirical transformer model with nontrivial fidelity in a suitably elementary way**. This points to neural net local loss landscapes being particularly nice (and in some sense *simple*) compared to what we expected. 
 
-Most of the discussion here is for a regime of networks in a relatively small neighborhood of the trained model, equal to about half of the model's initialization (we consider neighborhoods up through 5x its initialization). 
+Most of the discussion here is for a regime of networks in a relatively small neighborhood of the trained model, equal to about half of the model's initialization scale (the scores go up to 1.6 times that scale, and the pictures of slices up to 16 times). 
 
 A few takeaways from the landscape seen in these experiments (stated heuristically here; the precise versions, with numbers, are in "Precise statements" in the companion appendix):
 
@@ -32,8 +32,6 @@ A few takeaways from the landscape seen in these experiments (stated heuristical
 * Insofar as neurons do correlate, pairs of neurons are most coupled when they write in the same direction, not when they fire on the same inputs. 
 * In the main neighborhood, along the directions I examined, we do not find any structure that looks like (non-"minimal") singularities; in the wider neighborhood a few directions show ring-shaped and two-lobed slices[^5]. The landscape we see behaves heuristically like a "blob" of varying thickness centered on a curved but non-singular manifold of minima.
 * The loss landscape is not as well-approximated by a single quadratic function (i.e. a "Gaussian landscape") in any of the interesting regimes I looked at. Instead we need to track nonlinear interactions between weights at neighboring layers, which "curve" the part where the landscape is flat. Note that the type of coupling we see would be capable of producing conical singularities if a certain matrix of activations had approximately low rank – it just happens not to produce them in practice here.
-
-See below what the landscape looks like in a pair of coupled directions.
 
 For the last point, we can see the failure of a full (jointly) Gaussian Ansatz below. Here are two 2-dimensional slices of one of the models we look at, selected to have maximally interesting geometric structure: each passes through a typical low-loss model along two low-curvature directions. Blue is the level set of the loss (MSE here) and green is the slice of our closed-form Ansatz (fit to the entire roughly 30,000-dimensional space). Dashed ellipses are the best Gaussian for that slice alone, which is the most that any quadratic (i.e. Gaussian) replacement could achieve on it. More examples of slices, and the comparison with a single Gaussian fitted to all the weights, are in the companion appendix ("The single Gaussian").
 
@@ -45,7 +43,7 @@ In this post I'll explain the method, how we can measure agreement, and what I t
 
 ## A note on population loss vs. sample loss
 
-In *learning theory* (singular learning theory in particular) it matters whether a loss landscape comes from a *finite-sample* average loss or from the population loss. For a neural net trained on text data it is difficult to even formalize the population loss, but it is not difficult to check whether a result depends on the sample. Here we check that the quality of the approximation is stable to resampling the data and to changing the size of the dataset, all the way to an effectively infinite dataset (where each minibatch is a fresh sample). So the results for the true loss are about the *population* loss landscape, at a finite "cutoff" or *temperature* $\epsilon$. A landscape computed from a small sample is itself a noisy copy of the population one; how noisy, and what exactly was checked, is in "Precise statements" in the companion appendix.
+In *learning theory* (singular learning theory in particular) it matters whether a loss landscape comes from a *finite-sample* average loss or from the population loss. For a neural net trained on text data it is difficult to even formalize the population loss, but it is not difficult to check whether a result depends on the sample. Here we check that the quality of the approximation is stable to resampling the data and to changing the size of the dataset, all the way to an effectively infinite dataset (where each minibatch is a fresh sample). So the results for the true loss are about the *population* loss landscape, at a finite "cutoff" or *temperature* $\epsilon$ (the infinite-data check itself was run at one temperature). A landscape computed from a small sample is itself a noisy copy of the population one; how noisy, and what exactly was checked, is in "Precise statements" in the companion appendix.
 
 ![The same planes of the landscape as the number of contexts grows](figs/pool_stab.png)
 
@@ -224,7 +222,7 @@ The agreement goes beyond the mean. The Ansatz agrees with the posterior on whic
 
 *MSE model (size 0.010, our default), $\beta$ = 30,000. Top row: the mean over 256 Ansatz draws against the same mean over 256 posterior samples. A dot is a training input (left, middle) or a neuron (right), and the line is $x=y$. Bottom left: one dot per neuron. Bottom middle: one dot per pair of neurons, colored by the overlap of their readout vectors. Bottom right: the share of the summed pairwise mutual information held by the most coupled pairs.*
 
-## Connection with the effective NTK
+## Connection with the empirical NTK
 
 The Ansatz is closely related to work of Jennifer Lin on our team, on eNTK and mean field theory (see in particular [this paper](https://arxiv.org/abs/2510.00468) and [this post](https://www.lesswrong.com/posts/XzxKThrf4sD5eefxH/progress-report-deprioritizing-entk-for-feature-1)). In fact for the single-MLP model, the closed-form Ansatz is closely related to a certain "partially integrated" form of the eNTK related to things Jennifer has thought about recently (specifically: in the MSE case we can write down a quadratic, KFAC-flavored approximation of the loss via the NTK). In the main neighborhood this eNTK Gaussian gives nearly the right covariance on $W$ (with a slightly worse score), but not the right center, and it does much worse in the wider neighborhood. The deeper connection between the loss landscape and the neural tangent kernel makes me slightly less surprised about the very strong results of the eNTK-enabled [emergent misalignment mitigation](https://www.lesswrong.com/posts/bf9HcdTYsXCBbhY7w/ablating-emergent-misalignment-via-empirical-neural-tangent) by Wuschel Schulz (also at PrincInt).
 
