@@ -23,7 +23,7 @@ Paths are relative to this repository. "Not recorded" means the exact command li
 | True loss: reduced free energy and unexplained share | `results/true_loss/cells.json`, `results/true_loss/scores/*/cecond_cedense_vg*.json` | `cecond.py`; fits `cedense.py`; free energy by annealing (`temper.py`) for the β = 3,000 and 1,024-context rows and by the two-sided sample estimate for β = 10,000 and 30,000 (field `F_how`) |
 | MSE scores, run 1 / run 2 | `results/mse/<experiment>/xc_avg.json` and `<experiment>_s2/xc_avg.json`; first row `dense1.json`; cross scores `run1fit_on_s2chains.json`, `s2fit_on_run1chains.json` | `q_slices.py --do score` (`q_rep2.sh`, `q_cross.sh`); fits `regdense_xc.py` |
 | True loss of draws (observables) | `results/mse/<experiment>_s2/obs.json` | `q_obs.py` |
-| Appendix: optimized full Gaussian | `results/mse/<experiment>_s2/fullgauss*.json` (start, iterates and final scores; `fullgauss_r2`, `fullgauss_c2` are continuations) | `q_fullgauss.py` (`q_fullgauss.sh`, `q_fullgauss_refine.sh`) |
+| Appendix: optimized full Gaussian | `results/mse/<experiment>_s2/fullgauss*.json` (start, iterates and final scores; `fullgauss_r2`, `fullgauss_c2`, `fullgauss_c3` are continuations; the appendix table uses the averaged precision of `fullgauss_r2`, `fullgauss` and `fullgauss_c3`) | `q_fullgauss.py` (`q_fullgauss.sh`, `q_fullgauss_refine.sh`) |
 | Draws of the per-neuron-block Ansatz in the observables table | `results/mse/<experiment>_s2/obs.json`; block fits scored in `bd_prec.json`, `bd_marg.json` | `q_blockdiag.py` (`q_bd.sh`), `q_obs.py` |
 
 Experiment folders are named `qmse_n<contexts>_b<β>_g<γ>`, where the neighborhood size (prior standard deviation per weight) is `γ^(−1/2)`: `g10000` is 0.010 and `g1000` is 0.032.
